@@ -6,7 +6,22 @@
 
     <main>
         <h1>Log in/ Register</h1>
-        <p>This will allow the user to registar and log in after making an account with us</p>
+        <h2>Create an Account</h2>
+
+        <form action="/register" method="POST">
+
+            <label for="fullname">Full Name</label>
+            <input type="text" id="fullname" name="fullname" required>
+
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" required>
+
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" minlength="8" required>
+
+            <button type="submit">Register</button>
+
+        </form>
     </main>
 </div>
 
