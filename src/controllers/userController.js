@@ -1,5 +1,5 @@
 import bcrypt from 'bcrypt';
-import { createUser } from '../models/userModel.js';
+import { createUser, findUserByEmail } from '../models/userModel.js';
 
 export async function registerUser(req, res) {
     try {
@@ -58,5 +58,65 @@ export async function registerUser(req, res) {
 
         console.error('Registration error:', error);
         return res.status(500).send('Something went wrong during registration');
+    }
+}
+
+export async function loginUser(req, res) {
+    try {
+        const email = req.body?.email;
+        const password = req.body?.password;
+
+        // Validate input
+        if (typeof email !== 'string' ||
+            typeof password !== 'string') {
+            return res.status(400).send('Invalid input');
+        }
+
+        const cleanEmail = email.trim().toLowerCase();
+
+        if (!cleanEmail || !password) {
+            return res.status(400).send('All fields are required');
+        }
+
+        // Find the user in the database
+        const user = await findUserByEmail(cleanEmail);
+
+        if (!user) {
+            return res.status(401).send('Invalid email or password');
+        }
+
+        // Verify the password
+        const passwordMatch = await bcrypt.compare(
+            password, user.password_hash
+        );
+
+        if (!passwordMatch) {
+            return res.status(401).send('Invalid email or password');
+        }
+
+        req.session.regenerate((error) => {
+            if (error) {
+                return res.status(500).send('Session error');
+            }
+
+            req.session.user = {
+                user_id: user.user_id,
+                full_name: user.full_name,
+                email: user.email,
+                role: user.role
+            };
+
+            req.session.save((error) => {
+                if (error) {
+                    return res.status(500).send('Session error');
+                }
+
+                return res.status(200).send('Login successful!');
+            });
+        });
+
+    } catch (error) {
+        console.error('Login error:', error);
+        return res.status(500).send('Something went wrong during login');
     }
 }

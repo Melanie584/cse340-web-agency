@@ -10,3 +10,14 @@ export async function createUser(fullname, email, passwordhashing) {
     const result = await pool.query(query, [fullname, email, passwordhashing]);
     return result.rows[0];
 }
+
+export async function findUserByEmail(email) {
+    const query = `
+        SELECT user_id, full_name, email, password_hash, role
+        FROM users
+        WHERE email = $1
+    `;
+
+    const result = await pool.query(query, [email]);
+    return result.rows[0];
+}
