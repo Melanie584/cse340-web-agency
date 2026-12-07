@@ -1,9 +1,16 @@
+import { getAllServices } from '../models/serviceModel.js';
+
 export const getHomePage = (req, res) => {
   res.render('index');
 };
 
-export const getServicesPage = (req, res) => {
-  res.render('services');
+export const getServicesPage = async (req, res, next) => {
+    try {
+        const services = await getAllServices();
+        res.render('services', { services });
+    } catch (error) {
+        next(error);
+    }
 };
 
 export const getPortfolioPage = (req, res) => {

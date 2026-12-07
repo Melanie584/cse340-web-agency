@@ -8,6 +8,20 @@
         <h1>Our Services</h1>
         <p>This will have a desicription of services we provide</p>
     </main>
+
+    <section class="services-list">
+        <% if (services.length === 0) { %>
+            <p>No services are currently available.</p>
+        <% } else { %>
+            <% services.forEach(service => { %>
+                <article class="service-card">
+                    <h2><%= service.service_name %></h2>
+                    <p><%= service.description %></p>
+                    <p>Starting at $<%= service.price %></p>
+                </article>
+            <% }); %>
+        <% } %>
+    </section>
 </div>
 
 <%- include('partials/footer') %>
