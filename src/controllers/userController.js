@@ -126,3 +126,14 @@ export function showDashboard(req, res) {
         user: req.session.user
     });
 }
+
+export function logoutUser(req, res) {
+    req.session.destroy((error) => {
+        if (error) {
+            return res.status(500).send('Logout failed');
+        }
+
+        res.clearCookie('connect.sid');
+        return res.redirect('/login/register');
+    });
+}
