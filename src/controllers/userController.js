@@ -111,7 +111,7 @@ export async function loginUser(req, res) {
                     return res.status(500).send('Session error');
                 }
 
-                return res.status(200).send('Login successful!');
+                return res.redirect('/dashboard');
             });
         });
 
@@ -119,4 +119,10 @@ export async function loginUser(req, res) {
         console.error('Login error:', error);
         return res.status(500).send('Something went wrong during login');
     }
+}
+
+export function showDashboard(req, res) {
+    res.render('dashboard', {
+        user: req.session.user
+    });
 }

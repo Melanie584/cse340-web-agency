@@ -1,0 +1,16 @@
+<%- include('partials/header') %>
+
+<div class="page-layout">
+    <%- include('partials/nav') %>
+
+    <main>
+        <h1>Dashboard</h1>
+
+        <h2>Welcome, <%= user.full_name %>!</h2>
+
+        <p>Email: <%= user.email %></p>
+        <p>Account Role: <%= user.role %></p>
+    </main>
+</div>
+
+<%- include('partials/footer') %>
