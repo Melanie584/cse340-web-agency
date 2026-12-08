@@ -111,3 +111,110 @@ export async function deleteProjectRequest(requestId, clientId) {
     const result = await pool.query(query, [requestId, clientId]);
     return result.rows[0];
 }
+
+export async function getAllProjects() {
+    const query = `
+        SELECT p.*,
+            s.service_name,
+            c.full_name AS client_name,
+            d.full_name AS developer_name
+        FROM project_requests p
+        LEFT JOIN services s
+            ON p.service_id = s.service_id
+        JOIN users c
+            ON p.client_id = c.user_id
+        LEFT JOIN users d
+            ON p.developer_id = d.user_id
+        ORDER BY p.created_at DESC
+    `;
+
+    const result = await pool.query(query);
+    return result.rows;
+}
+
+export async function getProjectById(requestId) {
+    const query = `
+        SELECT p.*,
+            s.service_name,
+            c.full_name AS client_name,
+            d.full_name AS developer_name
+        FROM project_requests p
+        LEFT JOIN services s
+            ON p.service_id = s.service_id
+        JOIN users c
+            ON p.client_id = c.user_id
+        LEFT JOIN users d
+            ON p.developer_id = d.user_id
+        WHERE p.request_id = $1
+    `;
+
+    const result = await pool.query(query, [requestId]);
+    return result.rows[0];
+}
+
+export async function updateProjectManagement(
+    requestId, developerId, status, adminId, notes
+) {
+    const client = await pool.connect();
+
+    try {
+        await client.query('BEGIN');
+
+        if (developerId !== null) {
+            const developer = await client.query(`
+                SELECT user_id
+                FROM users
+                WHERE user_id = $1 AND role = 'developer'
+                FOR SHARE
+            `, [developerId]);
+
+            if (developer.rows.length === 0) {
+                await client.query('ROLLBACK');
+                return null;
+            }
+        }
+
+        const query = `
+            UPDATE project_requests
+            SET developer_id = $1,
+                status = $2,
+                updated_at = CURRENT_TIMESTAMP
+            WHERE request_id = $3
+            RETURNING *
+        `;
+
+        const result = await client.query(query, [
+            developerId,
+            status,
+            requestId
+        ]);
+
+        const project = result.rows[0];
+
+        if (!project) {
+            await client.query('ROLLBACK');
+            return null;
+        }
+
+        await client.query(`
+            INSERT INTO project_history
+                (request_id, changed_by, status, notes)
+            VALUES ($1, $2, $3, $4)
+        `, [
+            requestId,
+            adminId,
+            status,
+            notes
+        ]);
+
+        await client.query('COMMIT');
+
+        return project;
+
+    } catch (error) {
+        await client.query('ROLLBACK');
+        throw error;
+    } finally {
+        client.release();
+    }
+}

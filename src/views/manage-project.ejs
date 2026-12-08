@@ -1,0 +1,84 @@
+<%- include('partials/header') %>
+
+<div class="page-layout">
+    <%- include('partials/nav') %>
+
+    <main>
+        <h1>Manage Project</h1>
+
+        <section class="project-details">
+
+            <h2><%= project.project_name %></h2>
+
+            <p>Client: <%= project.client_name %></p>
+
+            <p>
+                Service:
+                <%= project.service_name || 'Unavailable' %>
+            </p>
+
+            <p><%= project.description %></p>
+
+        </section>
+
+        <section class="project-form">
+
+            <h2>Update Project</h2>
+
+            <form action="/admin/projects/<%= project.request_id %>/manage" method="POST">
+
+                <label for="developer_id">Assign Developer</label>
+
+                <select id="developer_id" name="developer_id">
+
+                    <option value="">Not assigned</option>
+
+                    <% developers.forEach(developer => { %>
+
+                        <option
+                            value="<%= developer.user_id %>"
+                            <%= developer.user_id === project.developer_id ? 'selected' : '' %>
+                        >
+                            <%= developer.full_name %>
+                        </option>
+
+                    <% }); %>
+
+                </select>
+
+                <label for="status">Project Status</label>
+
+                <select id="status" name="status" required>
+
+                    <% allowedStatuses.forEach(status => { %>
+
+                        <option
+                            value="<%= status %>"
+                            <%= status === project.status ? 'selected' : '' %>
+                        >
+                            <%= status.replaceAll('_', ' ') %>
+                        </option>
+
+                    <% }); %>
+
+                </select>
+
+                <label for="notes">Project Notes</label>
+
+                <textarea
+                    id="notes"
+                    name="notes"
+                    maxlength="5000"
+                ></textarea>
+
+                <button type="submit">Save Changes</button>
+
+                <a href="/admin/projects">Cancel</a>
+
+            </form>
+
+        </section>
+    </main>
+</div>
+
+<%- include('partials/footer') %>

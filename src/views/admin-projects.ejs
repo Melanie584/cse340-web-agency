@@ -1,0 +1,60 @@
+<%- include('partials/header') %>
+
+<div class="page-layout">
+    <%- include('partials/nav') %>
+
+    <main>
+        <h1>Manage Project Requests</h1>
+
+        <a href="/dashboard">Back to Dashboard</a>
+
+        <section class="project-list">
+
+            <% if (projects.length === 0) { %>
+
+                <p>No project requests have been submitted.</p>
+
+            <% } else { %>
+
+                <% projects.forEach(project => { %>
+
+                    <article class="project-card">
+
+                        <h2><%= project.project_name %></h2>
+
+                        <p>
+                            Client: <%= project.client_name %>
+                        </p>
+
+                        <p>
+                            Service:
+                            <%= project.service_name || 'Unavailable' %>
+                        </p>
+
+                        <p><%= project.description %></p>
+
+                        <p>
+                            Assigned Developer:
+                            <%= project.developer_name || 'Not assigned' %>
+                        </p>
+
+                        <p>
+                            Status:
+                            <%= project.status.replaceAll('_', ' ') %>
+                        </p>
+
+                        <a href="/admin/projects/<%= project.request_id %>/manage">
+                            Manage Project
+                        </a>
+
+                    </article>
+
+                <% }); %>
+
+            <% } %>
+
+        </section>
+    </main>
+</div>
+
+<%- include('partials/footer') %>

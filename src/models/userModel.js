@@ -21,3 +21,15 @@ export async function findUserByEmail(email) {
     const result = await pool.query(query, [email]);
     return result.rows[0];
 }
+
+export async function getAllDevelopers() {
+    const query = `
+        SELECT user_id, full_name, email
+        FROM users
+        WHERE role = 'developer'
+        ORDER BY full_name
+    `;
+
+    const result = await pool.query(query);
+    return result.rows;
+}
