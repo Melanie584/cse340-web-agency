@@ -5,6 +5,7 @@ import 'dotenv/config';
 import session from 'express-session';
 import connectPgSimple from 'connect-pg-simple';
 import pool from './src/models/db.js';
+import serviceRoutes from './src/routes/serviceRoutes.js';
 
 const app = express();
 const PgSession = connectPgSimple(session);
@@ -39,6 +40,7 @@ app.use(session({
 // Use homepage routes
 app.use('/', homeRoutes);
 app.use('/', userRoutes);
+app.use('/admin/services', serviceRoutes);
 
 // Start the server
 app.listen(PORT, () => {
