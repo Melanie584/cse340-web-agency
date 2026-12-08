@@ -1,0 +1,54 @@
+<%- include('partials/header') %>
+
+<div class="page-layout">
+    <%- include('partials/nav') %>
+
+    <main>
+        <h1>Edit Project Request</h1>
+
+        <form action="/projects/<%= project.request_id %>/edit" method="POST">
+
+            <label for="project_name">Project Name</label>
+            <input
+                type="text"
+                id="project_name"
+                name="project_name"
+                value="<%= project.project_name %>"
+                maxlength="150"
+                required
+            >
+
+            <label for="service_id">Select a Service</label>
+            <select id="service_id" name="service_id" required>
+
+                <option value="">Choose a service</option>
+
+                <% services.forEach(service => { %>
+                    <option
+                        value="<%= service.service_id %>"
+                        <%= service.service_id === project.service_id ? 'selected' : '' %>
+                    >
+                        <%= service.service_name %>
+                        - $<%= service.price %>
+                    </option>
+                <% }); %>
+
+            </select>
+
+            <label for="description">Project Description</label>
+            <textarea
+                id="description"
+                name="description"
+                maxlength="5000"
+                required
+            ><%= project.description %></textarea>
+
+            <button type="submit">Save Changes</button>
+
+            <a href="/projects">Cancel</a>
+
+        </form>
+    </main>
+</div>
+
+<%- include('partials/footer') %>
