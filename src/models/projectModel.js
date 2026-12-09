@@ -218,3 +218,79 @@ export async function updateProjectManagement(
         client.release();
     }
 }
+
+export async function getDeveloperProjects(developerId) {
+    const query = `
+        SELECT p.*,
+            s.service_name,
+            c.full_name AS client_name
+        FROM project_requests p
+        LEFT JOIN services s
+            ON p.service_id = s.service_id
+        JOIN users c
+            ON p.client_id = c.user_id
+        WHERE p.developer_id = $1
+        ORDER BY p.created_at DESC
+    `;
+
+    const result = await pool.query(query, [developerId]);
+    return result.rows;
+}
+
+export async function updateDeveloperProject(
+    requestId, developerId, status, notes
+) {
+    const client = await pool.connect();
+
+    try {
+        await client.query('BEGIN');
+
+        const query = `
+            UPDATE project_requests
+            SET status = $1,
+                updated_at = CURRENT_TIMESTAMP
+            WHERE request_id = $2
+                AND developer_id = $3
+                AND (
+                    (status = 'under_review' AND $1 = 'in_progress')
+                    OR
+                    (status = 'in_progress' AND $1 = 'completed')
+                )
+            RETURNING *
+        `;
+
+        const result = await client.query(query, [
+            status,
+            requestId,
+            developerId
+        ]);
+
+        const project = result.rows[0];
+
+        if (!project) {
+            await client.query('ROLLBACK');
+            return null;
+        }
+
+        await client.query(`
+            INSERT INTO project_history
+                (request_id, changed_by, status, notes)
+            VALUES ($1, $2, $3, $4)
+        `, [
+            requestId,
+            developerId,
+            status,
+            notes
+        ]);
+
+        await client.query('COMMIT');
+
+        return project;
+
+    } catch (error) {
+        await client.query('ROLLBACK');
+        throw error;
+    } finally {
+        client.release();
+    }
+}

@@ -1,0 +1,108 @@
+<%- include('partials/header') %>
+
+<div class="page-layout">
+    <%- include('partials/nav') %>
+
+    <main>
+        <h1>Assigned Projects</h1>
+
+        <a href="/dashboard">Back to Dashboard</a>
+
+        <section class="project-list">
+
+            <% if (projects.length === 0) { %>
+
+                <p>You have no assigned projects.</p>
+
+            <% } else { %>
+
+                <% projects.forEach(project => { %>
+
+                    <article class="project-card">
+
+                        <h2><%= project.project_name %></h2>
+
+                        <p>Client: <%= project.client_name %></p>
+
+                        <p>
+                            Service:
+                            <%= project.service_name || 'Unavailable' %>
+                        </p>
+
+                        <p><%= project.description %></p>
+
+                        <p>
+                            Status:
+                            <%= project.status.replaceAll('_', ' ') %>
+                        </p>
+
+                        <% if (['under_review', 'in_progress'].includes(project.status)) { %>
+
+                            <form
+                                action="/developer/projects/<%= project.request_id %>/status"
+                                method="POST"
+                            >
+
+                                <label for="status-<%= project.request_id %>">
+                                    Update Status
+                                </label>
+
+                                <select
+                                    id="status-<%= project.request_id %>"
+                                    name="status"
+                                    required
+                                >
+
+                                    <% if (project.status === 'under_review') { %>
+
+                                        <option value="in_progress">
+                                            In Progress
+                                        </option>
+
+                                    <% } else { %>
+
+                                        <option value="completed">
+                                            Completed
+                                        </option>
+
+                                    <% } %>
+
+                                </select>
+
+                                <label for="notes-<%= project.request_id %>">
+                                    Progress Notes
+                                </label>
+
+                                <textarea
+                                    id="notes-<%= project.request_id %>"
+                                    name="notes"
+                                    maxlength="5000"
+                                ></textarea>
+
+                                <button type="submit">
+                                    Update Project
+                                </button>
+
+                            </form>
+
+                        <% } else if (project.status === 'completed') { %>
+
+                            <p>Project completed.</p>
+
+                        <% } else { %>
+
+                            <p>Waiting for administrator review.</p>
+
+                        <% } %>
+
+                    </article>
+
+                <% }); %>
+
+            <% } %>
+
+        </section>
+    </main>
+</div>
+
+<%- include('partials/footer') %>

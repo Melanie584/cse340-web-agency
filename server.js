@@ -8,6 +8,7 @@ import pool from './src/models/db.js';
 import serviceRoutes from './src/routes/serviceRoutes.js';
 import projectRoutes from './src/routes/projectRoutes.js';
 import adminProjectRoutes from './src/routes/adminProjectRoutes.js';
+import developerProjectRoutes from './src/routes/developerProjectRoutes.js';
 
 const app = express();
 const PgSession = connectPgSimple(session);
@@ -45,6 +46,8 @@ app.use('/', userRoutes);
 app.use('/admin/services', serviceRoutes);
 app.use('/projects', projectRoutes);
 app.use('/admin/projects', adminProjectRoutes);
+app.use('/developer/projects', developerProjectRoutes);
+
 
 // Start the server
 app.listen(PORT, () => {
