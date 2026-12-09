@@ -1,0 +1,64 @@
+<%- include('partials/header') %>
+
+<div class="page-layout">
+    <%- include('partials/nav') %>
+
+    <main>
+        <h1>Project History</h1>
+
+        <a href="/projects">Back to My Projects</a>
+
+        <section class="project-details">
+
+            <h2><%= project.project_name %></h2>
+
+            <p>
+                Current Status:
+                <%= project.status.replaceAll('_', ' ') %>
+            </p>
+
+        </section>
+
+        <section class="project-history">
+
+            <h2>Status History</h2>
+
+            <% if (history.length === 0) { %>
+
+                <p>No project history available.</p>
+
+            <% } else { %>
+
+                <% history.forEach(entry => { %>
+
+                    <article class="history-card">
+
+                        <h3>
+                            <%= entry.status.replaceAll('_', ' ') %>
+                        </h3>
+
+                        <p>
+                            Updated by:
+                            <%= entry.changed_by_name || 'Former user' %>
+                        </p>
+
+                        <p>
+                            Date:
+                            <%= new Date(entry.changed_at).toLocaleString() %>
+                        </p>
+
+                        <p>
+                            <%= entry.notes || 'No additional notes' %>
+                        </p>
+
+                    </article>
+
+                <% }); %>
+
+            <% } %>
+
+        </section>
+    </main>
+</div>
+
+<%- include('partials/footer') %>

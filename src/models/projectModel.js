@@ -294,3 +294,25 @@ export async function updateDeveloperProject(
         client.release();
     }
 }
+
+export async function getProjectHistory(requestId, clientId) {
+    const query = `
+        SELECT h.*,
+            u.full_name AS changed_by_name
+        FROM project_history h
+        JOIN project_requests p
+            ON h.request_id = p.request_id
+        LEFT JOIN users u
+            ON h.changed_by = u.user_id
+        WHERE h.request_id = $1
+            AND p.client_id = $2
+        ORDER BY h.changed_at ASC, h.history_id ASC
+    `;
+
+    const result = await pool.query(query, [
+        requestId,
+        clientId
+    ]);
+
+    return result.rows;
+}

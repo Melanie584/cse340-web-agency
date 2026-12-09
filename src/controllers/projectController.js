@@ -3,7 +3,8 @@ import {
     getClientProjects,
     getClientProjectById,
     updateProjectRequest,
-    deleteProjectRequest
+    deleteProjectRequest, 
+    getProjectHistory
 } from '../models/projectModel.js';
 
 import {
@@ -150,6 +151,38 @@ export async function removeProject(req, res, next) {
         }
 
         res.redirect('/projects');
+    } catch (error) {
+        next(error);
+    }
+}
+
+export async function showProjectHistory(req, res, next) {
+    try {
+        if (!validId(req.params.id)) {
+            return res.status(400).send('Invalid project ID');
+        }
+
+        const clientId = req.session.user.user_id;
+
+        const project = await getClientProjectById(
+            req.params.id,
+            clientId
+        );
+
+        if (!project) {
+            return res.status(404).send('Project not found');
+        }
+
+        const history = await getProjectHistory(
+            req.params.id,
+            clientId
+        );
+
+        res.render('project-history', {
+            project,
+            history
+        });
+
     } catch (error) {
         next(error);
     }

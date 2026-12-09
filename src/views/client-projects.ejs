@@ -70,6 +70,10 @@
                             <%= project.status.replaceAll('_', ' ') %>
                         </p>
 
+                        <a href="/projects/<%= project.request_id %>/history">
+                            View Project History
+                        </a>
+
                         <% if (project.status === 'submitted') { %>
 
                             <a href="/projects/<%= project.request_id %>/edit">

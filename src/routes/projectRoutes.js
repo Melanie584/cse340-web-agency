@@ -5,7 +5,8 @@ import {
     submitProject,
     showEditProject,
     editProject,
-    removeProject
+    removeProject, 
+    showProjectHistory
 } from '../controllers/projectController.js';
 
 import {
@@ -22,5 +23,6 @@ router.post('/add', submitProject);
 router.get('/:id/edit', showEditProject);
 router.post('/:id/edit', editProject);
 router.post('/:id/delete', removeProject);
+router.get('/:id/history', showProjectHistory);
 
 export default router;
