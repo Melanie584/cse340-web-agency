@@ -1,0 +1,23 @@
+<%- include('partials/header') %>
+
+<div class="page-layout">
+    <%- include('partials/nav', {
+        currentUser: typeof currentUser !== 'undefined'
+            ? currentUser
+            : null
+    }) %>
+
+    <main>
+        <section class="error-page">
+
+            <h1>Error <%= status %></h1>
+
+            <p><%= message %></p>
+
+            <a href="/">Return to Home</a>
+
+        </section>
+    </main>
+</div>
+
+<%- include('partials/footer') %>
