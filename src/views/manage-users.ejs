@@ -1,0 +1,70 @@
+<%- include('partials/header') %>
+
+<div class="page-layout">
+    <%- include('partials/nav') %>
+
+    <main>
+        <h1>Manage Users</h1>
+
+        <a href="/dashboard">Back to Dashboard</a>
+
+        <section class="user-list">
+
+            <% users.forEach(user => { %>
+
+                <article class="user-card">
+
+                    <h2><%= user.full_name %></h2>
+
+                    <p>Email: <%= user.email %></p>
+
+                    <p>Current Role: <%= user.role %></p>
+
+                    <p>
+                        Joined:
+                        <%= new Date(user.created_at).toLocaleDateString() %>
+                    </p>
+
+                    <% if (user.user_id === currentUser.user_id) { %>
+
+                        <p>This is your account.</p>
+
+                    <% } else { %>
+
+                        <form action="/admin/users/<%= user.user_id %>/role"
+                              method="POST">
+
+                            <label for="role-<%= user.user_id %>">
+                                Account Role
+                            </label>
+
+                            <select name="role"
+                                    id="role-<%= user.user_id %>"
+                                    required>
+
+                                <% allowedRoles.forEach(role => { %>
+
+                                    <option value="<%= role %>"
+                                        <%= user.role === role ? 'selected' : '' %>>
+                                        <%= role %>
+                                    </option>
+
+                                <% }); %>
+
+                            </select>
+
+                            <button type="submit">Save Role</button>
+
+                        </form>
+
+                    <% } %>
+
+                </article>
+
+            <% }); %>
+
+        </section>
+    </main>
+</div>
+
+<%- include('partials/footer') %>

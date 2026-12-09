@@ -1,13 +1,38 @@
-export function requireLogin(req, res, next) {
-    if (!req.session.user) {
-        return res.redirect('/login/register');
-    }
+import { getUserById } from '../models/userModel.js';
 
-    next();
+export async function requireLogin(req, res, next) {
+    try {
+        if (!req.session.user) {
+            return res.redirect('/login/register');
+        }
+
+        const user = await getUserById(
+            req.session.user.user_id
+        );
+
+        if (!user) {
+            return req.session.destroy((error) => {
+                if (error) {
+                    return next(error);
+                }
+
+                res.clearCookie('connect.sid');
+                return res.redirect('/login/register');
+            });
+        }
+
+        req.session.user = user;
+
+        next();
+
+    } catch (error) {
+        next(error);
+    }
 }
 
 export function requireRole(...allowedRoles) {
     return (req, res, next) => {
+
         if (!req.session?.user) {
             return res.redirect('/login/register');
         }
