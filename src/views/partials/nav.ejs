@@ -34,10 +34,17 @@
         </li>
 
         <li>
-            <a href="/login/register">
-                <span class="nav-number">05 /</span>
-                Login/Registar
-            </a>
+            <% if (currentUser) { %>
+                <a href="/dashboard">
+                    <span class="nav-number">05 /</span>
+                    Dashboard
+                </a>
+            <% } else { %>
+                <a href="/login/register">
+                    <span class="nav-number">05 /</span>
+                    Login/Register
+                </a>
+            <% } %>
         </li>
 
     </ul>

@@ -22,6 +22,7 @@ export async function requireLogin(req, res, next) {
         }
 
         req.session.user = user;
+        res.locals.currentUser = user;
 
         next();
 

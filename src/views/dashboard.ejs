@@ -6,14 +6,67 @@
     <main>
         <h1>Dashboard</h1>
 
-        <h2>Welcome, <%= user.full_name %>!</h2>
+        <section class="account-details">
+            <h2>Welcome, <%= user.full_name %>!</h2>
+            <p>Email: <%= user.email %></p>
+            <p>Account Role: <%= user.role %></p>
+        </section>
 
-        <p>Email: <%= user.email %></p>
-        <p>Account Role: <%= user.role %></p>
+        <section class="dashboard-actions">
+
+            <% if (user.role === 'admin') { %>
+
+                <h2>Administrator Dashboard</h2>
+
+                <section class="dashboard-stats">
+
+                <h3>Agency Overview</h3>
+
+                <p>Total Users: <%= stats.total_users %></p>
+
+                <p>Clients: <%= stats.total_clients %></p>
+
+                <p>Developers: <%= stats.total_developers %></p>
+
+                <p>Services: <%= stats.total_services %></p>
+
+                <p>Total Projects: <%= stats.total_projects %></p>
+
+                <p>Pending Projects: <%= stats.pending_projects %></p>
+
+                <p>Active Projects: <%= stats.active_projects %></p>
+
+                <p>Completed Projects: <%= stats.completed_projects %></p>
+
+            </section>
+
+                <a href="/admin/users">Manage Users</a>
+                <a href="/admin/services">Manage Services</a>
+                <a href="/admin/projects">Manage Projects</a>
+
+            <% } else if (user.role === 'developer') { %>
+
+                <h2>Developer Dashboard</h2>
+
+                <a href="/developer/projects">
+                    My Assigned Projects
+                </a>
+
+            <% } else if (user.role === 'client') { %>
+
+                <h2>Client Dashboard</h2>
+
+                <a href="/projects">My Projects</a>
+                <a href="/services">Browse Services</a>
+
+            <% } %>
+
+        </section>
 
         <form action="/logout" method="POST">
             <button type="submit">Log Out</button>
         </form>
+
     </main>
 </div>
 

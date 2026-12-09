@@ -41,6 +41,11 @@ app.use(session({
     }
 }));
 
+app.use((req, res, next) => {
+    res.locals.currentUser = req.session.user || null;
+    next();
+});
+
 // Use homepage routes
 app.use('/', homeRoutes);
 app.use('/', userRoutes);

@@ -1,5 +1,6 @@
 import bcrypt from 'bcrypt';
 import { createUser, findUserByEmail } from '../models/userModel.js';
+import { getAdminStats } from '../models/dashboardModel.js';
 
 export async function registerUser(req, res) {
     try {
@@ -121,10 +122,24 @@ export async function loginUser(req, res) {
     }
 }
 
-export function showDashboard(req, res) {
-    res.render('dashboard', {
-        user: req.session.user
-    });
+export async function showDashboard(req, res, next) {
+    try {
+        const user = req.session.user;
+
+        let stats = null;
+
+        if (user.role === 'admin') {
+            stats = await getAdminStats();
+        }
+
+        res.render('dashboard', {
+            user,
+            stats
+        });
+
+    } catch (error) {
+        next(error);
+    }
 }
 
 export function logoutUser(req, res) {

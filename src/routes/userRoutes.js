@@ -10,7 +10,7 @@ router.get('/dashboard', requireLogin, showDashboard);
 router.post('/logout', requireLogin, logoutUser);
 
 router.get('/admin', requireLogin, requireRole('admin'), (req, res) => {
-    res.send('Welcome to the Admin Dashboard!');
+    res.redirect('/dashboard');
 });
 
 export default router;
