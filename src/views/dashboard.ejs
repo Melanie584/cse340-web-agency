@@ -1,3 +1,4 @@
+
 <%- include('partials/header') %>
 
 <div class="page-layout">
@@ -18,52 +19,82 @@
 
                 <h2>Administrator Dashboard</h2>
 
-                <section class="dashboard-stats">
+                <div class="dashboard-buttons">
+                    <a class="dashboard-btn" href="/admin/users">Manage Users</a>
+                    <a class="dashboard-btn" href="/admin/services">Manage Services</a>
+                    <a class="dashboard-btn" href="/admin/projects">Manage Projects</a>
+                </div>
 
                 <h3>Agency Overview</h3>
 
-                <p>Total Users: <%= stats.total_users %></p>
+                <section class="dashboard-stats">
 
-                <p>Clients: <%= stats.total_clients %></p>
+                    <div class="stat-card">
+                        <h4>Total Users</h4>
+                        <p><%= stats.total_users %></p>
+                    </div>
 
-                <p>Developers: <%= stats.total_developers %></p>
+                    <div class="stat-card">
+                        <h4>Clients</h4>
+                        <p><%= stats.total_clients %></p>
+                    </div>
 
-                <p>Services: <%= stats.total_services %></p>
+                    <div class="stat-card">
+                        <h4>Developers</h4>
+                        <p><%= stats.total_developers %></p>
+                    </div>
 
-                <p>Total Projects: <%= stats.total_projects %></p>
+                    <div class="stat-card">
+                        <h4>Services</h4>
+                        <p><%= stats.total_services %></p>
+                    </div>
 
-                <p>Pending Projects: <%= stats.pending_projects %></p>
+                    <div class="stat-card">
+                        <h4>Total Projects</h4>
+                        <p><%= stats.total_projects %></p>
+                    </div>
 
-                <p>Active Projects: <%= stats.active_projects %></p>
+                    <div class="stat-card">
+                        <h4>Pending Projects</h4>
+                        <p><%= stats.pending_projects %></p>
+                    </div>
 
-                <p>Completed Projects: <%= stats.completed_projects %></p>
+                    <div class="stat-card">
+                        <h4>Active Projects</h4>
+                        <p><%= stats.active_projects %></p>
+                    </div>
 
-            </section>
+                    <div class="stat-card">
+                        <h4>Completed Projects</h4>
+                        <p><%= stats.completed_projects %></p>
+                    </div>
 
-                <a href="/admin/users">Manage Users</a>
-                <a href="/admin/services">Manage Services</a>
-                <a href="/admin/projects">Manage Projects</a>
+                </section>
 
             <% } else if (user.role === 'developer') { %>
 
                 <h2>Developer Dashboard</h2>
 
-                <a href="/developer/projects">
-                    My Assigned Projects
-                </a>
+                <div class="dashboard-buttons">
+                    <a class="dashboard-btn" href="/developer/projects">
+                        My Assigned Projects
+                    </a>
+                </div>
 
             <% } else if (user.role === 'client') { %>
 
                 <h2>Client Dashboard</h2>
 
-                <a href="/projects">My Projects</a>
-                <a href="/services">Browse Services</a>
+                <div class="dashboard-buttons">
+                    <a class="dashboard-btn" href="/projects">My Projects</a>
+                    <a class="dashboard-btn" href="/services">Browse Services</a>
+                </div>
 
             <% } %>
 
         </section>
 
-        <form action="/logout" method="POST">
+        <form class="logout-form" action="/logout" method="POST">
             <button type="submit">Log Out</button>
         </form>
 

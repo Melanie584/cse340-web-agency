@@ -45,3 +45,62 @@ main {
     max-width: 210px;
     height: auto;
 }
+
+/* Dashboard */
+.account-details {
+    margin-bottom: 30px;
+}
+
+.dashboard-actions {
+    margin-bottom: 30px;
+}
+
+.dashboard-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin: 20px 0 30px;
+}
+
+.dashboard-btn {
+    display: inline-block;
+    background-color: #244b4b;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.dashboard-btn:hover {
+    background-color: #376565;
+    color: white;
+}
+
+.dashboard-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.stat-card {
+    padding: 20px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.stat-card h4 {
+    margin: 0 0 10px;
+}
+
+.stat-card p {
+    font-size: 28px;
+    font-weight: bold;
+    margin: 0;
+}
+
+.logout-form {
+    margin-top: 30px;
+}
